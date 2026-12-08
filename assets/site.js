@@ -2,6 +2,7 @@
 // パスはサイトのルートから書く。各ページは <body data-base="../"> のようにルートまでの相対パスを持つ。
 
 // アプリの一覧。アプリを追加するときはここに 1 件足す。
+// manualUrl はマニュアル（_manuals/）のページ。未設定ならリンクを出さない。
 // icon・thumbnail・storeUrl は未設定（空文字）ならサンプル画像／「準備中」になる。
 const APPS = [
     {
@@ -12,6 +13,7 @@ const APPS = [
         thumbnail: 'assets/apps/tt3dscanner-thumb.jpg',
         storeUrl: 'https://apps.apple.com/us/app/tt-3d-scanner/id6792498240',
         supportUrl: 'ttAr_HP.html',
+        manualUrl: 'manual/tt3dscanner/',
     },
     {
         name: 'TT_Note',
@@ -21,6 +23,7 @@ const APPS = [
         thumbnail: 'assets/apps/ttnote-thumb.jpg',
         storeUrl: 'https://apps.apple.com/jp/app/tt-note/id6825391427',
         supportUrl: 'ttNote_HP.html',
+        manualUrl: 'manual/ttnote/',
     },
 ];
 
@@ -68,6 +71,7 @@ if (appGrid) {
                     <p class="tile-desc">${escapeHtml(app.description)}</p>
                     <div class="tile-actions">${store}</div>
                     <div class="tile-links">
+                        ${app.manualUrl ? `<a href="${path(app.manualUrl)}">使い方マニュアル</a>` : ''}
                         <a href="${path(app.supportUrl)}#contact">サポート</a>
                         <a href="${path(app.supportUrl)}#privacy">プライバシーポリシー</a>
                         <a href="${path(app.supportUrl)}#terms">利用規約</a>

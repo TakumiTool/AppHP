@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if page.page_title %}{{ page.page_title }}{% else %}{{ page.title }}{% endif %} - TakumiTool</title>
+    {%- if page.description %}
+    <meta name="description" content="{{ page.description | strip_html | strip_newlines | escape }}">
+    {%- endif %}
+    <link rel="icon" type="image/png" href="{{ '/assets/favicon.png' | relative_url }}">
+    <link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/manual.css' | relative_url }}">
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-base="{{ '/' | relative_url }}">
+
+    <header class="topbar">
+        <div class="wrap">
+            <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/favicon.png' | relative_url }}" alt="" width="36" height="36">TakumiTool</a>
+            <nav>
+                <a class="nav-text" href="{{ '/#apps' | relative_url }}">アプリ</a>
+                <a class="nav-text" href="{{ '/manual/' | relative_url }}"{% if page.url contains '/manual/' %} aria-current="page"{% endif %}>マニュアル</a>
+                <a class="nav-text" href="{{ '/#contact' | relative_url }}">お問い合わせ</a>
+                <a href="https://x.com/TakumiTool" target="_blank" rel="noopener" aria-label="X（旧Twitter）">
+                    <svg class="x-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    {{ content }}
+
+    <footer>
+        <div class="wrap">
+            <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/favicon.png' | relative_url }}" alt="" width="36" height="36">TakumiTool</a>
+            <div class="foot-right">
+                <a href="https://x.com/TakumiTool" target="_blank" rel="noopener" aria-label="X（旧Twitter）">
+                    <svg class="x-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+                <p>&copy; {{ site.time | date: '%Y' }} TakumiTool. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ '/assets/site.js' | relative_url }}"></script>
+    <script src="{{ '/assets/manual.js' | relative_url }}"></script>
+
+</body>
+</html>

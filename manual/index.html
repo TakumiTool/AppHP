@@ -1,0 +1,34 @@
+---
+layout: base
+title: マニュアル
+description: TakumiTool のアプリの使い方マニュアルです。GIF アニメーションで操作の流れを紹介します。
+---
+{%- capture crumbs -%}
+<a href="{{ '/' | relative_url }}">トップ</a><span>/</span>マニュアル
+{%- endcapture -%}
+{% include page-hero.html crumbs=crumbs icon="/assets/icon-512.png" num="MANUAL" title="マニュアル" lead="アプリの使い方を、GIF アニメーションでご紹介します" %}
+
+<main class="doc wrap">
+    <div class="manual-list">
+        {%- assign manuals = site.manuals | sort: "order" %}
+        {%- for m in manuals %}
+        {%- assign count = 0 %}
+        {%- for s in m.sections %}{% assign count = count | plus: s.features.size %}{% endfor %}
+        <a class="manual-card reveal" href="{{ m.url | relative_url }}">
+            <img src="{{ m.icon | relative_url }}" alt="" width="72" height="72">
+            <div class="manual-card-body">
+                <span class="chip">{{ m.category }}</span>
+                <h2>{{ m.title }}</h2>
+                <p>{{ m.description }}</p>
+                <ul class="manual-toc">
+                    {%- for s in m.sections %}
+                    <li>{{ s.title }}</li>
+                    {%- endfor %}
+                </ul>
+            </div>
+            <span class="manual-count"><span class="num">{{ count }}</span>機能</span>
+            <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        {%- endfor %}
+    </div>
+</main>

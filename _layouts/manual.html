@@ -1,0 +1,96 @@
+---
+layout: base
+---
+{%- comment -%}
+  アプリの使い方マニュアル。内容は _manuals/<アプリ>.md の front matter（sections → features）に書く。
+  GIF は assets/manual/<アプリ>/ に置き、feature の gif に「/assets/manual/<アプリ>/xxx.gif」と書く。
+  gif が空のときは「GIF 準備中」の枠を表示する。
+{%- endcomment -%}
+{%- capture crumbs -%}
+<a href="{{ '/' | relative_url }}">トップ</a><span>/</span><a href="{{ '/manual/' | relative_url }}">マニュアル</a><span>/</span>{{ page.title }}
+{%- endcapture -%}
+{% include page-hero.html crumbs=crumbs icon=page.icon num="MANUAL" title=page.title lead="使い方マニュアル" %}
+
+<nav class="subnav" aria-label="ページ内の目次">
+    <div class="wrap">
+        {%- for section in page.sections %}
+        <a href="#{{ section.id }}">{{ section.title }}</a>
+        {%- endfor %}
+    </div>
+</nav>
+
+<main class="doc wrap manual" data-device="{{ page.device | default: 'phone' }}">
+
+    {%- assign intro = content | strip %}
+    {%- if intro != "" %}
+    <section class="doc-card manual-intro">
+        {{ content }}
+    </section>
+    {%- endif %}
+
+    {%- assign n = 0 %}
+    {%- for section in page.sections %}
+    <section class="doc-card" id="{{ section.id }}">
+        <h2><span class="num">{{ section.en }}</span>{{ section.title }}</h2>
+        {%- if section.description %}
+        <div class="section-lead">{{ section.description | markdownify }}</div>
+        {%- endif %}
+
+        {%- for feature in section.features %}
+        {%- assign n = n | plus: 1 %}
+        <article class="feature reveal" id="{{ section.id }}-{{ forloop.index }}">
+            <figure class="feature-media">
+                {%- if feature.gif and feature.gif != "" %}
+                <button type="button" class="media-frame" data-zoom aria-label="「{{ feature.title }}」の GIF を拡大する">
+                    <img src="{{ feature.gif | relative_url }}" alt="{{ feature.title }} の操作の様子" loading="lazy">
+                    <span class="zoom-hint" aria-hidden="true">拡大</span>
+                </button>
+                {%- else %}
+                <div class="media-frame is-empty">
+                    <span class="placeholder">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm6 4v6l5-3z"/></svg>
+                        GIF 準備中
+                    </span>
+                </div>
+                {%- endif %}
+            </figure>
+            <div class="feature-body">
+                <span class="feature-num num">FEATURE {% if n < 10 %}0{% endif %}{{ n }}</span>
+                <h3>{{ feature.title }}</h3>
+                {{ feature.description | markdownify }}
+                {%- if feature.steps %}
+                <ol class="steps steps-compact">
+                    {%- for step in feature.steps %}
+                    <li>{{ step | markdownify | remove: '<p>' | remove: '</p>' }}</li>
+                    {%- endfor %}
+                </ol>
+                {%- endif %}
+                {%- if feature.tip %}
+                <div class="note-box tip"><span class="tip-label">POINT</span>{{ feature.tip | markdownify }}</div>
+                {%- endif %}
+            </div>
+        </article>
+        {%- endfor %}
+    </section>
+    {%- endfor %}
+
+    <section class="doc-card manual-foot">
+        <h2><span class="num">SUPPORT</span>困ったときは</h2>
+        <p>マニュアルで解決しない場合や、不具合・ご要望はサポートページからお問い合わせください。</p>
+        <div class="tile-actions">
+            {%- if page.store %}
+            <a class="pill pill-dark" href="{{ page.store }}" target="_blank" rel="noopener">App Store で見る</a>
+            {%- endif %}
+            {%- if page.support %}
+            <a class="pill pill-line" href="{{ page.support | relative_url }}#contact">サポート・お問い合わせ</a>
+            {%- endif %}
+            <a class="pill pill-line" href="{{ '/manual/' | relative_url }}">マニュアル一覧へ</a>
+        </div>
+    </section>
+
+</main>
+
+<dialog class="zoom" id="zoom" aria-label="GIF の拡大表示">
+    <button type="button" class="zoom-close" aria-label="閉じる">×</button>
+    <img src="" alt="">
+</dialog>

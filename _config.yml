@@ -1,0 +1,24 @@
+# TakumiTool サイト（GitHub Actions で Jekyll ビルド。.github/workflows/pages.yml）
+# 既存の HTML（index.html など）は front matter が無いのでそのままコピーされる。
+title: TakumiTool
+lang: ja
+markdown: kramdown
+
+# アプリの使い方マニュアル。_manuals/<アプリ>.md を 1 つ足すと /manual/<アプリ>/ ができる。
+collections:
+  manuals:
+    output: true
+    permalink: /manual/:name/
+
+defaults:
+  - scope: { path: "", type: manuals }
+    values: { layout: manual }
+
+exclude:
+  - contrast-master   # 別サイトとしてビルドする
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
+  - .jekyll-cache
+  - README.md

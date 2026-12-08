@@ -1,0 +1,25 @@
+{%- comment -%}
+  子ページの見出しの帯（下に波）。
+  include.crumbs : パンくずの HTML（最後の項目まで）
+  include.icon / include.num / include.title / include.lead
+{%- endcomment -%}
+<section class="page-hero">
+    <div class="wrap">
+        <p class="crumbs">{{ include.crumbs }}</p>
+        <div class="page-title">
+            <img src="{{ include.icon | relative_url }}" alt="" width="84" height="84">
+            <div>
+                <span class="num">{{ include.num }}</span>
+                <h1>{{ include.title }}</h1>
+                <p>{{ include.lead }}</p>
+            </div>
+        </div>
+    </div>
+    <svg class="waves waves-to-paper" viewBox="0 24 150 28" preserveAspectRatio="none" aria-hidden="true">
+        <defs><path id="wave" d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z"/></defs>
+        <use href="#wave" x="48" y="0"/>
+        <use href="#wave" x="48" y="3"/>
+        <use href="#wave" x="48" y="5"/>
+        <use href="#wave" x="48" y="7"/>
+    </svg>
+</section>

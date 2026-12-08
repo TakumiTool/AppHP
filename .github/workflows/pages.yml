@@ -27,20 +27,22 @@ jobs:
         with:
           ruby-version: "3.3"
           bundler-cache: true
-          working-directory: contrast-master
 
-      # 静的ファイル（トップページ・アドイン等）をそのままコピー
-      - name: Copy static site
-        run: |
-          mkdir -p _site
-          rsync -a --exclude '.git' --exclude '.github' --exclude 'contrast-master' --exclude '_site' ./ _site/
+      # サイト本体（トップ・アプリ・マニュアル）を Jekyll でビルド
+      - name: Build site (Jekyll)
+        env:
+          JEKYLL_ENV: production
+        run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}" -d _site
 
-      # contrast-master は Jekyll 4 でサブディレクトリとしてビルド
+      # contrast-master は別サイトとしてサブディレクトリにビルド
       - name: Build contrast-master (Jekyll)
         working-directory: contrast-master
         env:
           JEKYLL_ENV: production
-        run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}/contrast-master" -d ../_site/contrast-master
+          BUNDLE_GEMFILE: ${{ github.workspace }}/contrast-master/Gemfile
+        run: |
+          bundle install
+          bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}/contrast-master" -d ../_site/contrast-master
 
       - uses: actions/upload-pages-artifact@v3
 
